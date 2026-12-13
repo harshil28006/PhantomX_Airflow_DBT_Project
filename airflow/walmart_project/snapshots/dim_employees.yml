@@ -1,0 +1,10 @@
+snapshots:
+  - name: dim_employees
+    relation: ref('eph_employees')
+    config:
+      schema: gold
+      database: walmart_2
+      unique_key: employee_id
+      strategy: timestamp
+      updated_at: employee_updated_timestamp # Removed space in column name
+      dbt_valid_to_current: "to_date('9999-12-31')"
